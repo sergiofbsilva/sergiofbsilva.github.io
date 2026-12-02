@@ -1,3 +1,4 @@
+Fixed map initialization order.
 <!doctype html>
 <html lang="pt-PT">
 <head>
@@ -89,7 +90,7 @@
       {id:'lisboa',name:'Lisboa',city:'Destino · sábado, 16 janeiro',coords:[38.7223,-9.1393]}
     ];
     const mapFilters=[...document.querySelectorAll('[data-map-filter]')],maastrichtToggle=document.getElementById('maastricht-toggle'),mapStatus=document.getElementById('map-status'),mapDirections=document.getElementById('map-directions');let activeMapFilter='all',routeLayer=null,markerLayers=[];
-    function getDayOneMapsUrl(){const parts=['D%C3%BCsseldorf+Airport','Neuss,+Germany'];if(maastrichtToggle&&maastrichtToggle.checked)parts.push('Maastricht,+Netherlands');parts.push('Reims,+France');return 'https://www.google.com/maps/dir/'+parts.join('/')+'/'}
+    function getDayOneMapsUrl(){const parts=['D%C3%BCsseldorf+Airport','Neuss,+Germany'];if(document.getElementById('maastricht-toggle').checked)parts.push('Maastricht,+Netherlands');parts.push('Reims,+France');return 'https://www.google.com/maps/dir/'+parts.join('/')+'/'}
     function getVisiblePoints(){const byId=id=>routePoints.find(p=>p.id===id);if(activeMapFilter==='all'){const ids=['dus','neuss'];if(maastrichtToggle.checked)ids.push('maastricht');ids.push('reims','limoges','valladolid','lisboa');return ids.map(byId)}if(activeMapFilter==='0'){const ids=['dus','neuss'];if(maastrichtToggle.checked)ids.push('maastricht');ids.push('reims');return ids.map(byId)}const dayIds={'1':['reims','limoges'],'2':['limoges','valladolid'],'3':['valladolid','lisboa']};return (dayIds[activeMapFilter]||['dus','neuss','reims','limoges','valladolid','lisboa']).map(byId)}
     function setMapFilter(value){activeMapFilter=String(value);mapFilters.forEach(b=>b.setAttribute('aria-pressed',b.dataset.mapFilter===activeMapFilter?'true':'false'));if(window.updateTripMap)window.updateTripMap()}
     mapFilters.forEach(b=>b.addEventListener('click',()=>setMapFilter(b.dataset.mapFilter)));maastrichtToggle.addEventListener('change',()=>{window.updateTripMap&&window.updateTripMap();const inline=panel.querySelector('.optional-inline');if(inline)inline.checked=maastrichtToggle.checked});
